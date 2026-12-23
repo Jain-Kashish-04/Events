@@ -1,0 +1,203 @@
+JavaScript Events
+The change in the state of an object is known as an Event. In html, there are various events which represents that some 
+activity is performed by the user or by the browser. When javascript code is included in HTML, js react over these events 
+and allow the execution. This process of reacting over the events is called Event Handling. Thus, js handles the HTML events
+ via Event Handlers.
+
+For example, when a user clicks over the browser, add js code, which will execute the task to be performed on the event.
+
+Some of the HTML events and their event handlers are:
+
+Mouse events:
+Event Performed	Event Handler	Description
+click	onclick	When mouse click on an element
+mouseover	onmouseover	When the cursor of the mouse comes over the element
+mouseout	onmouseout	When the cursor of the mouse leaves an element
+mousedown	onmousedown	When the mouse button is pressed over the element
+mouseup	onmouseup	When the mouse button is released over the element
+mousemove	onmousemove	When the mouse movement takes place.
+Keyboard events:
+Event Performed	Event Handler	Description
+Keydown & Keyup	onkeydown & onkeyup	When the user press and then release the key
+
+Form events:
+Event Performed	Event Handler	Description
+focus	onfocus	When the user focuses on an element
+submit	onsubmit	When the user submits the form
+blur	onblur	When the focus is away from a form element
+change	onchange	When the user modifies or changes the value of a form element
+
+Window/Document events
+Event Performed	Event Handler	Description
+load	onload	When the browser finishes the loading of the page
+unload	onunload	When the visitor leaves the current webpage, the browser unloads it
+resize	onresize	When the visitor resizes the window of the browser
+Let's discuss some examples over events and their handlers.
+
+
+
+Click Event
+
+<html>  
+<head> Javascript Events </head>  
+<body>  
+<script language="Javascript" type="text/Javascript">  
+    <!--  
+    function clickevent()  
+    {  
+        document.write("This is JavaTpoint");  
+    }  
+    //-->  
+</script>  
+<form>  
+<input type="button" onclick="clickevent()" value="Who's this?"/>  
+</form>  
+</body>  
+</html>  
+Test it Now
+MouseOver Event
+<html>  
+<head>   
+<h1> Javascript Events </h1>  
+</head>  
+<body>  
+<script language="Javascript" type="text/Javascript">  
+    <!--  
+    function mouseoverevent()  
+    {  
+        alert("This is JavaTpoint");  
+    }  
+    //-->  
+</script>  
+<p onmouseover="mouseoverevent()"> Keep cursor over me</p>  
+</body>  
+</html>  
+Test it Now
+Focus Event
+<html>  
+<head> Javascript Events</head>  
+<body>  
+<h2> Enter something here</h2>  
+<input type="text" id="input1" onfocus="focusevent()"/>  
+<script>  
+<!--  
+    function focusevent()  
+    {  
+        document.getElementById("input1").style.background=" aqua";  
+    }  
+//-->  
+</script>  
+</body>  
+</html>  
+Test it Now
+Keydown Event
+<html>  
+<head> Javascript Events</head>  
+<body>  
+<h2> Enter something here</h2>  
+<input type="text" id="input1" onkeydown="keydownevent()"/>  
+<script>  
+<!--  
+    function keydownevent()  
+    {  
+        document.getElementById("input1");  
+        alert("Pressed a key");  
+    }  
+//-->  
+</script>  
+</body>  
+</html>  
+Test it Now
+Load event
+<html>  
+<head>Javascript Events</head>  
+</br>  
+<body onload="window.alert('Page successfully loaded');">  
+<script>  
+<!--  
+document.write("The page is loaded successfully");  
+//-->  
+</script>  
+</body>  
+</html>  
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript addEventListener()</h2>
+
+<p>This example uses the addEventListener() method to add two click events to the same button.</p>
+
+<button id="myBtn">Try it</button>
+
+<script>
+var x = document.getElementById("myBtn");
+x.addEventListener("click", myFunction);
+x.addEventListener("click", someOtherFunction);
+
+function myFunction() {
+  alert ("Hello World!");
+}
+
+function someOtherFunction() {
+  alert ("This function was also executed!");
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript addEventListener()</h2>
+
+<p id="output">This example uses the addEventListener() method to add two click events to the same button.</p>
+
+<button id="myBtn">Try it</button>
+<input type="text">
+
+<script>
+document.addEventListener('keydown', function(event) {
+  const output = document.getElementById('output');
+  output.textContent = `Key: ${event.key}, Code: ${event.code}`;
+
+  if (event.key === 'Enter') {
+    console.log('Enter key pressed!');
+  }
+
+  if (event.ctrlKey && event.key === 's') {
+    event.preventDefault(); // Prevent default browser save action
+    console.log('Ctrl + S pressed!');
+  }
+});</script>
+
+</body>
+</html>
+
+event.preventDefault() in JavaScript is a method of the Event interface that stops the default action associated with a particular event from occurring. When an event is triggered on an HTML element, the browser often has a default behavior for that event.
+Examples of Default Behaviors:
+Clicking a link (<a> tag): The default action is to navigate to the URL specified in the href attribute.
+Submitting a form (<form> tag): The default action is to submit the form data to the server, often resulting in a page reload or navigation.
+Right-clicking: The default action is to display the browser's context menu.
+Pressing a key in an input field: The default action is to display the typed character in the input field.
+How preventDefault() Works:
+When event.preventDefault() is called within an event listener function, it cancels the default action of the event if that action is "cancelable." This means the browser will not perform its usual response to that specific event.
+Example Usage:
+To prevent a form from submitting when a submit button is clicked, you would add an event listener to the form's submit event and call event.preventDefault():
+JavaScript
+
+document.querySelector('form').addEventListener('submit', function(event) {
+  event.preventDefault(); // Prevents the default form submission
+  // Add your custom form handling logic here, e.g., sending data via AJAX
+});
+Similarly, to prevent a link from navigating to its href when clicked:
+JavaScript
+
+document.querySelector('a').addEventListener('click', function(event) {
+  event.preventDefault(); // Prevents the default link navigation
+  // Add your custom click handling logic here
+});
