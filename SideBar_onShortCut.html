@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Craftly - Creative Marketplace</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        #menu-toggle:checked ~ #sidebar {
+            transform: translateX(0);
+        }
+
+        #menu-toggle:checked ~ #sidebar-overlay {
+            display: block;
+        }
+
+        .service-card {
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+
+<body class="bg-[#F5F3EC] text-[#183A32]">
+
+    <input type="checkbox" id="menu-toggle" class="hidden">
+
+    <aside id="sidebar" class="fixed top-0 left-0 z-[60] h-full w-[290px] bg-[#FFFDF8] shadow-2xl p-7 transform -translate-x-full transition-transform duration-300">
+
+        <div class="flex justify-between items-center mb-12">
+            <h1 class="text-2xl font-extrabold">craftly<span class="text-[#D86F4B]">.</span></h1>
+            <label for="menu-toggle"class="cursor-pointer text-2xl hover:text-[#D86F4B]">
+                <i class="ri-close-line"></i>
+            </label>
+        </div>
+
+        <p class="text-xs tracking-widest font-bold text-gray-400 mb-5">EXPLORE</p>
+
+        <div class="space-y-3">
+            <a href="#home" class="flex gap-4 items-center p-3 rounded-xl bg-[#DDE8D5] font-semibold">
+                <i class="ri-home-5-line text-xl"></i> Home
+            </a>
+
+            <a href="#services" class="flex gap-4 items-center p-3 rounded-xl hover:bg-[#DDE8D5]">
+                <i class="ri-layout-grid-line text-xl"></i> Categories
+            </a>
+
+            <a href="#featured" class="flex gap-4 items-center p-3 rounded-xl hover:bg-[#DDE8D5]">
+                <i class="ri-star-line text-xl"></i> Featured
+            </a>
+
+            <a href="#about" class="flex gap-4 items-center p-3 rounded-xl hover:bg-[#DDE8D5]">
+                <i class="ri-information-line text-xl"></i> About Us
+            </a>
+
+            <a href="#contact" class="flex gap-4 items-center p-3 rounded-xl hover:bg-[#DDE8D5]">
+                <i class="ri-mail-line text-xl"></i> Contact
+            </a>
+        </div>
+
+        <div class="absolute bottom-8 left-7 right-7 bg-[#183A32] text-white p-5 rounded-2xl">
+            <i class="ri-lightbulb-line text-3xl text-[#DDE8D5]"></i>
+            <h3 class="font-bold mt-3">Have an idea?</h3>
+            <p class="text-xs text-gray-300 mt-2">
+                Find the right creative partner for your next project.
+            </p>
+            <a href="#contact"class="block text-center bg-[#DDE8D5] text-[#183A32] rounded-lg py-2 mt-4 text-sm font-bold">
+                Get in touch
+            </a>
+        </div>
+
+    </aside>
+
+    <label id="sidebar-overlay" for="menu-toggle"class="hidden fixed inset-0 bg-black/40 z-50 cursor-pointer"></label>
+    <nav class="bg-[#FFFDF8] border-b border-[#e5e3da] sticky top-0 z-40">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-10 h-[76px] flex justify-between items-center">
+            <div class="flex items-center gap-5">
+                <label for="menu-toggle"class="cursor-pointer text-2xl hover:text-[#D86F4B]">
+                    <i class="ri-menu-2-line"></i>
+                </label>
+                <a href="#home" class="text-2xl font-extrabold tracking-tight">craftly<span class="text-[#D86F4B]">.</span></a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-[#64736C]">
+                <a href="#home" class="text-[#183A32]">Discover</a>
+                <a href="#services" class="hover:text-[#D86F4B]">Categories</a>
+                <a href="#featured" class="hover:text-[#D86F4B]">Featured</a>
+                <a href="#about" class="hover:text-[#D86F4B]">About</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:block text-sm font-semibold hover:text-[#D86F4B]">Sign in</a>
+                <a href="#services" class="bg-[#183A32] text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-[#285448] transition">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <main id="home" class="max-w-[1400px] mx-auto px-5 md:px-10 pt-12 pb-16">
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+            <div class="py-6">
+
+                <span class="inline-flex items-center gap-2 bg-[#DDE8D5] px-4 py-2 rounded-full text-xs font-bold tracking-wide">
+                    <span class="w-2 h-2 bg-[#D86F4B] rounded-full"></span> THE CREATIVE MARKETPLACE</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight mt-7">Make your<span class="text-[#D86F4B]">ideas</span> happen.</h1>
+                <p class="text-[#64736C] text-base md:text-lg leading-8 mt-6 max-w-lg">
+                    Discover talented creators, explore unique services and find everything you need to bring your next big idea to life.
+                </p>
+
+
+                <div class="mt-9 bg-white p-2 rounded-xl shadow-lg shadow-[#183A32]/5 flex items-center gap-2 max-w-xl border border-[#e8e8df]">
+                    <i class="ri-search-line text-xl text-gray-400 ml-3"></i>
+                    <input type="text" placeholder="What are you looking for?" class="outline-none flex-1 min-w-0 px-2 py-3 text-sm">
+                    <button class="bg-[#183A32] text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-[#285448]">
+                        Search
+                    </button>
+                </div>
+
+
+                <div class="flex flex-wrap gap-3 mt-6 items-center">
+                    <span class="text-xs text-gray-500 font-semibold">Popular:</span>
+
+                    <a href="#services" class="text-xs bg-white px-3 py-2 rounded-full border border-gray-200 hover:bg-[#DDE8D5]">
+                        Web Design
+                    </a>
+
+                    <a href="#services" class="text-xs bg-white px-3 py-2 rounded-full border border-gray-200 hover:bg-[#DDE8D5]">
+                        Development
+                    </a>
+
+                    <a href="#services" class="text-xs bg-white px-3 py-2 rounded-full border border-gray-200 hover:bg-[#DDE8D5]">
+                        Branding
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000" class="w-full h-[420px] md:h-[500px] object-cover rounded-[28px]"alt="Creative team working together">
+
+                <div class="absolute bottom-6 left-5 md:-left-8 bg-[#FFFDF8] p-4 rounded-2xl shadow-xl max-w-[230px]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-[#DDE8D5] flex items-center justify-center text-xl">
+                            <i class="ri-user-star-line"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold">Creative minds</p>
+                            <p class="text-xs text-gray-500">One place, endless ideas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute top-6 right-6 bg-[#D86F4B] text-white rounded-full w-20 h-20 flex flex-col justify-center items-center rotate-12">
+                    <i class="ri-sparkling-2-line text-xl"></i>
+                    <span class="text-[10px] font-bold">CREATE</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section id="services" class="mt-24">
+
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+                <div>
+                    <p class="text-xs tracking-widest text-[#D86F4B] font-bold"> EXPLORE WHAT'S POSSIBLE </p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Explore categories.</h2>
+                </div>
+
+                <a href="#featured" class="text-sm font-bold underline underline-offset-4">
+                    View all services →
+                </a>
+            </div>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <a href="#featured" class="service-card bg-white rounded-2xl overflow-hidden border border-[#e9e6dc]">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" class="w-full h-48 object-cover" alt="Web development">
+
+                    <div class="p-5">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg">Development</h3>
+                            <i class="ri-arrow-up-right-line text-xl"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Websites, applications and software.</p>
+                    </div>
+                </a>
+
+                <a href="#featured" class="service-card bg-white rounded-2xl overflow-hidden border border-[#e9e6dc]">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=600"class="w-full h-48 object-cover" alt="Graphic design">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg">Design & Art</h3>
+                            <i class="ri-arrow-up-right-line text-xl"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Branding, graphics and creative work.</p>
+                    </div>
+                </a>
+              
+                <a href="#featured" class="service-card bg-white rounded-2xl overflow-hidden border border-[#e9e6dc]">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600" class="w-full h-48 object-cover" alt="Business consulting">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg">Business</h3>
+                            <i class="ri-arrow-up-right-line text-xl"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"> Strategy, consulting and growth.</p>
+                    </div>
+                </a>
+
+                <a href="#featured" class="service-card bg-white rounded-2xl overflow-hidden border border-[#e9e6dc]">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600" class="w-full h-48 object-cover" alt="Music and video production">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center"> 
+							<h3 class="font-bold text-lg">Music & Video</h3> 
+							<i class="ri-arrow-up-right-line text-xl"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"> Editing, production and storytelling.</p>
+                    </div>
+                </a>
+            </div>
+
+        </section>
+
+
+        
+        <section id="featured" class="mt-20 bg-[#DDE8D5] rounded-3xl p-8 md:p-12 flex flex-wrap items-center justify-between gap-6">
+            <div class="max-w-xl">
+                <span class="text-xs font-bold tracking-widest text-[#64736C]"> START SOMETHING GREAT </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-4 leading-tight">
+                    Your next great idea starts with the right people.
+                </h2>
+                <p class="text-sm text-[#64736C] mt-4 leading-7">
+                    Explore creative services and discover new possibilities for your next project.
+                </p>
+                <a href="#services" class="inline-block mt-6 bg-[#183A32] text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-[#285448]">
+                    Discover Now →
+                </a>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600" alt="Team collaboration" class="w-full md:w-[320px] h-52 object-cover rounded-2xl">
+        </section>
+
+        <footer id="contact" class="mt-16 border-t border-[#d6ddd3] pt-8 pb-5 flex flex-wrap justify-between gap-5">
+            <h2 class="text-xl font-extrabold">craftly<span class="text-[#D86F4B]">.</span></h2>
+
+            <p class="text-xs text-[#64736C]">
+                © 2026 Craftly. Made for creative minds.
+            </p>
+
+            <div class="flex gap-5 text-xl">
+                <a href="#" class="hover:text-[#D86F4B]"><i class="ri-instagram-line"></i></a>
+                <a href="#" class="hover:text-[#D86F4B]"><i class="ri-linkedin-line"></i></a>
+                <a href="#" class="hover:text-[#D86F4B]"><i class="ri-facebook-circle-line"></i></a>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
